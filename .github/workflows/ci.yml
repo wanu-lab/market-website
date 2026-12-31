@@ -1,0 +1,19 @@
+name: ci
+# 검사의 내용은 wanu-lab/.github 에 있고, 여러 레포가 같은 것을 쓴다
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+# secrets 와 node 라는 이름은 main 의 필수 검사다. 바꾸면 merge 할 수 없게 된다 (순서는 wanu-auth 의 rulesets.tf)
+jobs:
+  secrets:
+    uses: wanu-lab/.github/.github/workflows/secret-scan.yml@f72bf21469c28d0570409c426155a01f1f70a795 # v1.0.0
+  # 형식 검사와 테스트 명령은 아직 없다
+  node:
+    uses: wanu-lab/.github/.github/workflows/node-ci.yml@f72bf21469c28d0570409c426155a01f1f70a795 # v1.0.0
+    with:
+      format: false
+      test: false
